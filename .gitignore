@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.venv/
+venv/
+.env
+
+# Airflow
+airflow/logs/
+airflow/*.db
+
+# Kafka & Zookeeper data
+kafka-data/
+zookeeper-data/
+
+# Docker
+*.pid
+*.sock
+*.tar
+
+# PostgreSQL
+pgdata/
+ods-postgres-data/
+postgres-data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+
+# Grafana/Prometheus runtime
+prometheus-data/
+grafana-data/

@@ -1,0 +1,48 @@
+{
+  "type": "record",
+  "name": "FraudScore",
+  "namespace": "com.fraud.detection",
+  "doc": "Fraud detection result for a transaction",
+  "fields": [
+    {
+      "name": "transaction_id",
+      "type": "string",
+      "doc": "Original transaction identifier"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "doc": "User identifier"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "doc": "Transaction amount"
+    },
+    {
+      "name": "risk_score",
+      "type": "float",
+      "doc": "Risk score (0-100, higher is more risky)"
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "doc": "Reason for the risk score"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Processing timestamp (epoch milliseconds)"
+    },
+    {
+      "name": "window_tx_count",
+      "type": "int",
+      "doc": "Number of transactions in the window"
+    },
+    {
+      "name": "window_total_amount",
+      "type": "float",
+      "doc": "Total amount in the window"
+    }
+  ]
+}

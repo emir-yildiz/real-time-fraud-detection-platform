@@ -1,0 +1,47 @@
+{
+  "type": "record",
+  "name": "Transaction",
+  "namespace": "com.fraud.detection",
+  "doc": "Transaction event for fraud detection",
+  "fields": [
+    {
+      "name": "transaction_id",
+      "type": "string",
+      "doc": "Unique transaction identifier (UUID)"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "doc": "User identifier"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "doc": "Transaction amount in USD"
+    },
+    {
+      "name": "merchant",
+      "type": "string",
+      "doc": "Merchant name"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Transaction timestamp (epoch milliseconds)"
+    },
+    {
+      "name": "card_type",
+      "type": {
+        "type": "enum",
+        "name": "CardType",
+        "symbols": ["VISA", "MASTERCARD", "AMEX", "DISCOVER"]
+      },
+      "doc": "Credit card type"
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "doc": "Transaction location (city, country)"
+    }
+  ]
+}

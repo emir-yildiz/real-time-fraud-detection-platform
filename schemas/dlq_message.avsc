@@ -1,0 +1,43 @@
+{
+  "type": "record",
+  "name": "DLQMessage",
+  "namespace": "com.fraud.detection",
+  "doc": "Dead Letter Queue message for failed processing",
+  "fields": [
+    {
+      "name": "source_topic",
+      "type": "string",
+      "doc": "Original topic where the message failed"
+    },
+    {
+      "name": "partition",
+      "type": "int",
+      "doc": "Original partition number"
+    },
+    {
+      "name": "offset",
+      "type": "long",
+      "doc": "Original offset"
+    },
+    {
+      "name": "error_type",
+      "type": "string",
+      "doc": "Type of error (e.g., DESERIALIZATION_ERROR, VALIDATION_ERROR, PROCESSING_ERROR)"
+    },
+    {
+      "name": "error_message",
+      "type": "string",
+      "doc": "Detailed error message"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Error timestamp (epoch milliseconds)"
+    },
+    {
+      "name": "payload",
+      "type": "bytes",
+      "doc": "Original message payload (raw bytes)"
+    }
+  ]
+}

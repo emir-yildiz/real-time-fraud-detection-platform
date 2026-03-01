@@ -1,0 +1,35 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'fraud-detection-platform'
+    environment: 'development'
+
+scrape_configs:
+  - job_name: 'transaction-producer'
+    static_configs:
+      - targets: ['transaction-producer:8000']
+        labels:
+          service: 'transaction-producer'
+
+  - job_name: 'fraud-detector'
+    static_configs:
+      - targets: ['fraud-detector:8000']
+        labels:
+          service: 'fraud-detector'
+
+  - job_name: 'sink-service'
+    static_configs:
+      - targets: ['sink-service:8000']
+        labels:
+          service: 'sink-service'
+
+  - job_name: 'dlq-handler'
+    static_configs:
+      - targets: ['dlq-handler:8000']
+        labels:
+          service: 'dlq-handler'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
